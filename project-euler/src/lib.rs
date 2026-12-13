@@ -212,3 +212,44 @@ pub fn problem_9(n: i64) -> i64 {
     }
     -1
 }
+
+pub fn problem_10(n: i64) -> i64 {
+    //     let mut prime = 2;
+    //     let mut total = 0;
+    //
+    //     while prime < n {
+    //         total += prime;
+    //         prime = get_next_prime(prime);
+    //     }
+    //
+    //     total
+
+    let mut nums: Vec<i64> = Vec::new();
+    (3..n).step_by(2).for_each(|n| {
+        nums.push(n);
+    });
+
+    let mut i = 1;
+
+    loop {
+        let p = 2 * i + 1;
+        if p > n.isqrt() {
+            break;
+        }
+
+        let mut j = (p.pow(2) - 1).div_euclid(2);
+
+        if nums[(i - 1) as usize] != 0 {
+            loop {
+                if 2 * j + 1 >= n {
+                    break;
+                }
+                nums[(j - 1) as usize] = 0;
+                j += p;
+            }
+        }
+        i += 1;
+    }
+
+    nums.iter().sum::<i64>() + 2
+}
